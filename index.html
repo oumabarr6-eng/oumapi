@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OumAPI — Your API. Your rules.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#07090d;color:#e8ecf3}
+.wrap{max-width:820px;margin:0 auto;padding:64px 20px}
+h1{font-size:56px;margin:0;letter-spacing:-2px}h1 span{color:#2dd4bf}
+p.lead{color:#9aa7ba;font-size:19px;line-height:1.55}
+.card{background:#0d1117;border:1px solid #1c2534;border-radius:18px;padding:22px;margin-top:26px}
+select,input,textarea{width:100%;background:#07090d;color:#e8ecf3;border:1px solid #263248;border-radius:12px;padding:13px;font-size:15px;margin-top:10px}
+button{width:100%;margin-top:14px;background:#2dd4bf;color:#04211c;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:16px;cursor:pointer}
+#out{white-space:pre-wrap;line-height:1.6;color:#cfe8e2;min-height:60px}
+code{background:#111827;padding:2px 7px;border-radius:6px;color:#2dd4bf}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.modes span{border:1px solid #263248;border-radius:999px;padding:6px 12px;font-size:13px;color:#9aa7ba}
+</style></head><body><div class="wrap">
+<h1>Oum<span>API</span></h1>
+<p class="lead">Your API. Your rules. Wrap Gemini, Groq or Claude behind <b>your</b> endpoint, <b>your</b> keys and <b>your</b> personalities. Your users never see the provider.</p>
+<div class="modes"><span>viral</span><span>prof</span><span>oty</span><span>boss</span><span>code</span><span>default</span></div>
+<div class="card">
+<label>Mode</label>
+<select id="mode"><option>viral</option><option>default</option><option>prof</option><option>oty</option><option>boss</option><option>code</option></select>
+<textarea id="msg" rows="3" placeholder="A basketball player dunks over a car..."></textarea>
+<button onclick="go()">Ask OumAPI</button>
+<p id="out">Demo key <code>oum_demo_key</code> is already wired in.</p>
+</div></div>
+<script>
+async function go(){const out=document.getElementById('out');out.textContent='Thinking...';
+const r=await fetch('/v1/chat',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':'oum_demo_key'},
+body:JSON.stringify({message:document.getElementById('msg').value||'Hello',mode:document.getElementById('mode').value})});
+const d=await r.json();out.textContent=d.reply||JSON.stringify(d);}
+</script></body></html>
