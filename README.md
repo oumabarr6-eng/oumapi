@@ -28,7 +28,7 @@ curl -X POST http://localhost:8000/v1/chat \
 | `code` | Senior engineer. Working code first, 2 lines of explanation. |
 | `default` | Fast, direct, no fluff. |
 
-Add your own in 1 line in `app/main.py` → `PERSONALITIES`.
+Add your own in 1 line in `main.py` → `PERSONALITIES`.
 
 ## Install in 1 minute
 
@@ -37,7 +37,7 @@ git clone https://github.com/oumabarr6-eng/oumapi.git
 cd oumapi
 pip install -r requirements.txt
 cp .env.example .env   # paste a FREE Gemini key: https://aistudio.google.com/apikey
-uvicorn app.main:app --reload
+uvicorn main:app --reload
 ```
 
 Open http://localhost:8000 — demo page included. No key yet? It runs in **mock mode** so you can test everything first.
@@ -66,7 +66,7 @@ Your users change **nothing**. That's the power of owning the API layer.
 
 ## Deploy free
 
-Render, Railway, Fly.io or any VPS: start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, set your env vars, done.
+Render, Railway, Fly.io or any VPS: start command `uvicorn main:app --host 0.0.0.0 --port $PORT`, set your env vars, done.
 
 ## Tests
 
